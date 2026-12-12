@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max Print Speed Calculator from Volumetric Flow</title>
+<meta name="description" content="Find the fastest speed your hotend can actually melt, or the flow a speed needs, from layer height, line width and max volumetric flow.">
+
+<link rel="canonical" href="https://filamentmath.com/calculators/volumetric-flow/">
+<meta property="og:title" content="Max Print Speed Calculator from Volumetric Flow">
+<meta property="og:description" content="Find the fastest speed your hotend can actually melt, or the flow a speed needs, from layer height, line width and max volumetric flow.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://filamentmath.com/calculators/volumetric-flow/">
+<link rel="stylesheet" href="../../static/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Max Print Speed (Volumetric Flow) Calculator", "url": "https://filamentmath.com/calculators/volumetric-flow/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Find the fastest speed your hotend can actually melt, or the flow a speed needs, from layer height, line width and max volumetric flow."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a typical max flow?", "acceptedAnswer": {"@type": "Answer", "text": "It varies widely between standard and high-flow hotends. Measure your own or use the hotend maker's figure."}}, {"@type": "Question", "name": "Does temperature change the limit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Hotter printing usually raises max flow, up to the point where the material starts to suffer."}}, {"@type": "Question", "name": "Where do I set it in the slicer?", "acceptedAnswer": {"@type": "Answer", "text": "PrusaSlicer, OrcaSlicer and Bambu Studio have a max volumetric speed setting in the filament settings. The slicer then slows down automatically."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Filament<span>Math</span></a>
+<nav><a href="../../calculators/">Calculators</a><a href="../../materials/">Materials</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p>
+<h1>Max Print Speed (Volumetric Flow) Calculator</h1>
+<p class="lead">Your hotend can only melt so much plastic per second. Past that limit, faster settings only cause under-extrusion.</p>
+<section class="tool">
+<form class="calc" data-calc="volumetric" autocomplete="off">
+<label>Layer height <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="layer" value="0.2"></label>
+<label>Line width <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="width" value="0.45"></label>
+<label>Hotend max flow <small>(mm³/s)</small><input type="number" inputmode="decimal" step="any" name="maxFlow" value="15"><small>Measured or from the hotend maker</small></label>
+<label>Planned speed <small>(mm/s)</small><input type="number" inputmode="decimal" step="any" name="speed" value=""><small>Optional</small></label>
+</form>
+<div id="result" aria-live="polite"></div>
+<div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
+<p class="note">Your inputs are saved in this browser so they're here next time.</p>
+</section>
+<div class="ad-slot"></div>
+
+<h2>How it works</h2>
+<div class="formula">flow (mm³/s) = speed × layer height × line width
+max speed    = max flow ÷ (layer height × line width)</div>
+<p>Max flow depends on the hotend, nozzle, temperature and material. To measure it, print a test with slowly rising speed and note where the walls start to thin, or use your slicer's built-in max flow test.</p>
+<h2>Worked example</h2>
+<p>A hotend that melts 15 mm³/s, printing 0.2 mm layers with 0.45 mm lines: 15 ÷ (0.2 × 0.45) = <strong>167 mm/s</strong>. Setting 200 mm/s would need 18 mm³/s, which this hotend can't keep up with.</p>
+
+<h2>Questions</h2>
+<details><summary>What is a typical max flow?</summary><p>It varies widely between standard and high-flow hotends. Measure your own or use the hotend maker&#x27;s figure.</p></details><details><summary>Does temperature change the limit?</summary><p>Yes. Hotter printing usually raises max flow, up to the point where the material starts to suffer.</p></details><details><summary>Where do I set it in the slicer?</summary><p>PrusaSlicer, OrcaSlicer and Bambu Studio have a max volumetric speed setting in the filament settings. The slicer then slows down automatically.</p></details>
+<h2>Related calculators</h2>
+<ul class="grid"><li><a href="../../calculators/layer-height/"><strong>Layer Height and Line Width Calculator</strong><span>Good layer heights for your nozzle and lead screw.</span></a></li><li><a href="../../calculators/flow-rate/"><strong>Flow Rate (Extrusion Multiplier) Calculator</strong><span>Measure a thin wall, get the right flow.</span></a></li></ul>
+<script src="../../static/calc-core.js"></script>
+<script src="../../static/app.js"></script>
+</main>
+<footer class="site"><div class="wrap">
+<p><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></p>
+<p>© 2026 FilamentMath. Free 3D printing calculators. Results are estimates; check them before relying on them.</p>
+</div></footer>
+</body>
+</html>

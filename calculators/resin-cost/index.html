@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resin 3D Print Cost Calculator (MSLA / SLA)</title>
+<meta name="description" content="Calculate what a resin print costs from your slicer&#x27;s volume, the bottle price, failed prints and consumables such as IPA and gloves.">
+
+<link rel="canonical" href="https://filamentmath.com/calculators/resin-cost/">
+<meta property="og:title" content="Resin 3D Print Cost Calculator (MSLA / SLA)">
+<meta property="og:description" content="Calculate what a resin print costs from your slicer&#x27;s volume, the bottle price, failed prints and consumables such as IPA and gloves.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://filamentmath.com/calculators/resin-cost/">
+<link rel="stylesheet" href="../../static/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Resin Print Cost Calculator", "url": "https://filamentmath.com/calculators/resin-cost/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate what a resin print costs from your slicer's volume, the bottle price, failed prints and consumables such as IPA and gloves."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is resin printing more expensive than FDM?", "acceptedAnswer": {"@type": "Answer", "text": "Per gram of plastic, usually yes, and you also pay for IPA, gloves and screen or FEP film replacements. For small detailed models the difference is often small."}}, {"@type": "Question", "name": "Does hollowing save resin?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Hollowing a solid model with drain holes can cut resin use a lot. Recalculate with the hollowed volume from your slicer."}}, {"@type": "Question", "name": "Do I include supports?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Supports are resin you pay for. Use the slicer's volume after supports are generated."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Filament<span>Math</span></a>
+<nav><a href="../../calculators/">Calculators</a><a href="../../materials/">Materials</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p>
+<h1>Resin Print Cost Calculator</h1>
+<p class="lead">Resin printing has hidden costs: supports, failed plates, IPA and gloves. Include them to get a real cost per model.</p>
+<section class="tool">
+<form class="calc" data-calc="resin" autocomplete="off">
+<label>Resin volume <small>(ml)</small><input type="number" inputmode="decimal" step="any" name="volume" value="50"><small>From your slicer, including supports</small></label>
+<label>Bottle price<input type="number" inputmode="decimal" step="any" name="bottlePrice" value="30"></label>
+<label>Bottle size <small>(ml)</small><input type="number" inputmode="decimal" step="any" name="bottleMl" value="1000"></label>
+<label>Failed print allowance <small>(%)</small><input type="number" inputmode="decimal" step="any" name="failRate" value="10"></label>
+<label>Consumables <small>(%)</small><input type="number" inputmode="decimal" step="any" name="consumables" value="5"><small>IPA, gloves, paper towels, FEP wear</small></label>
+<label>Currency symbol<input type="text" name="currency" value="$" maxlength="4"><small>Any symbol: $, €, £, ₺</small></label>
+</form>
+<div id="result" aria-live="polite"></div>
+<div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
+<p class="note">Your inputs are saved in this browser so they're here next time.</p>
+</section>
+<div class="ad-slot"></div>
+
+<h2>How it works</h2>
+<div class="formula">resin = ml × bottle price ÷ bottle ml
+total = resin × (1 + failure %) × (1 + consumables %)</div>
+<p>Use the volume your slicer reports after supports are added. Resin slicers such as Lychee and Chitubox show it in the print summary.</p>
+<h2>Worked example</h2>
+<p>A 50 ml model from a $30 / 1000 ml bottle uses $1.50 of resin. With a 10% failure allowance and 5% for consumables, the print costs 1.50 × 1.10 × 1.05 = <strong>$1.73</strong>.</p>
+
+<h2>Questions</h2>
+<details><summary>Is resin printing more expensive than FDM?</summary><p>Per gram of plastic, usually yes, and you also pay for IPA, gloves and screen or FEP film replacements. For small detailed models the difference is often small.</p></details><details><summary>Does hollowing save resin?</summary><p>Yes. Hollowing a solid model with drain holes can cut resin use a lot. Recalculate with the hollowed volume from your slicer.</p></details><details><summary>Do I include supports?</summary><p>Yes. Supports are resin you pay for. Use the slicer&#x27;s volume after supports are generated.</p></details>
+<h2>Related calculators</h2>
+<ul class="grid"><li><a href="../../calculators/3d-print-cost/"><strong>3D Print Cost Calculator</strong><span>Filament, power, wear, failures and labor in one number.</span></a></li><li><a href="../../calculators/selling-price/"><strong>3D Print Selling Price Calculator</strong><span>A price that covers fees and keeps your margin.</span></a></li></ul>
+<script src="../../static/calc-core.js"></script>
+<script src="../../static/app.js"></script>
+</main>
+<footer class="site"><div class="wrap">
+<p><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></p>
+<p>© 2026 FilamentMath. Free 3D printing calculators. Results are estimates; check them before relying on them.</p>
+</div></footer>
+</body>
+</html>

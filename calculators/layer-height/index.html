@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best Layer Height and Line Width for Your Nozzle (with Z full steps)</title>
+<meta name="description" content="Find the right layer height and line width for any nozzle, plus &#x27;magic number&#x27; layer heights that match your Z axis full steps.">
+
+<link rel="canonical" href="https://filamentmath.com/calculators/layer-height/">
+<meta property="og:title" content="Best Layer Height and Line Width for Your Nozzle (with Z full steps)">
+<meta property="og:description" content="Find the right layer height and line width for any nozzle, plus &#x27;magic number&#x27; layer heights that match your Z axis full steps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://filamentmath.com/calculators/layer-height/">
+<link rel="stylesheet" href="../../static/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Layer Height and Line Width Calculator", "url": "https://filamentmath.com/calculators/layer-height/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Find the right layer height and line width for any nozzle, plus 'magic number' layer heights that match your Z axis full steps."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What layer height is best for a 0.4 mm nozzle?", "acceptedAnswer": {"@type": "Answer", "text": "0.2 mm is the usual balance of speed and quality. Go to 0.12\u20130.16 mm for detail, or 0.28 mm for fast drafts."}}, {"@type": "Question", "name": "Do magic number layer heights matter?", "acceptedAnswer": {"@type": "Answer", "text": "They matter most on printers with lead screws and visible layer banding. Many modern printers show little difference, but it costs nothing to use them."}}, {"@type": "Question", "name": "Can I use a wider line than the nozzle?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, up to about 120% is common and makes stronger walls. Much wider lines need more flow, so check the max speed calculator."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Filament<span>Math</span></a>
+<nav><a href="../../calculators/">Calculators</a><a href="../../materials/">Materials</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p>
+<h1>Layer Height and Line Width Calculator</h1>
+<p class="lead">Get a sensible range for your nozzle, plus layer heights that line up with full steps of your Z motor for more even layers.</p>
+<section class="tool">
+<form class="calc" data-calc="layerHeight" autocomplete="off">
+<label>Nozzle diameter <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="nozzle" value="0.4"></label>
+<label>Z lead screw lead <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="lead" value="8"><small>Travel per turn; 8 mm is common. Leave empty to skip</small></label>
+<label>Z motor<select name="motorSteps"><option value="200" selected>1.8° (200 steps)</option><option value="400">0.9° (400 steps)</option></select></label>
+</form>
+<div id="result" aria-live="polite"></div>
+<div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
+<p class="note">Your inputs are saved in this browser so they're here next time.</p>
+</section>
+<div class="ad-slot"></div>
+
+<h2>How it works</h2>
+<p>A common rule of thumb:</p>
+<div class="formula">layer height ≈ 25–75% of nozzle diameter
+line width   ≈ 100–120% of nozzle diameter
+one Z full step = lead ÷ motor steps per turn</div>
+<p>Microstepping lets the motor stop between full steps, but those positions are less precise. Layer heights that are whole multiples of a full step can give more even layers on lead-screw printers.</p>
+<h2>Worked example</h2>
+<p>A 0.4 mm nozzle suits layers from 0.10 to 0.30 mm. With an 8 mm lead screw and a 200-step motor, one full step is 8 ÷ 200 = 0.04 mm, so <strong>0.12, 0.16, 0.20, 0.24 and 0.28 mm</strong> fall on full steps.</p>
+
+<h2>Questions</h2>
+<details><summary>What layer height is best for a 0.4 mm nozzle?</summary><p>0.2 mm is the usual balance of speed and quality. Go to 0.12–0.16 mm for detail, or 0.28 mm for fast drafts.</p></details><details><summary>Do magic number layer heights matter?</summary><p>They matter most on printers with lead screws and visible layer banding. Many modern printers show little difference, but it costs nothing to use them.</p></details><details><summary>Can I use a wider line than the nozzle?</summary><p>Yes, up to about 120% is common and makes stronger walls. Much wider lines need more flow, so check the max speed calculator.</p></details>
+<h2>Related calculators</h2>
+<ul class="grid"><li><a href="../../calculators/volumetric-flow/"><strong>Max Print Speed (Volumetric Flow) Calculator</strong><span>How fast your hotend can really print.</span></a></li><li><a href="../../calculators/flow-rate/"><strong>Flow Rate (Extrusion Multiplier) Calculator</strong><span>Measure a thin wall, get the right flow.</span></a></li></ul>
+<script src="../../static/calc-core.js"></script>
+<script src="../../static/app.js"></script>
+</main>
+<footer class="site"><div class="wrap">
+<p><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></p>
+<p>© 2026 FilamentMath. Free 3D printing calculators. Results are estimates; check them before relying on them.</p>
+</div></footer>
+</body>
+</html>

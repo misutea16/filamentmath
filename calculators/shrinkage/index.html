@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Print Shrinkage Calculator – Get Exact Dimensions</title>
+<meta name="description" content="Measure a test print and get the scale percentage that makes your parts come out the size you designed.">
+
+<link rel="canonical" href="https://filamentmath.com/calculators/shrinkage/">
+<meta property="og:title" content="3D Print Shrinkage Calculator – Get Exact Dimensions">
+<meta property="og:description" content="Measure a test print and get the scale percentage that makes your parts come out the size you designed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://filamentmath.com/calculators/shrinkage/">
+<link rel="stylesheet" href="../../static/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Shrinkage Compensation Calculator", "url": "https://filamentmath.com/calculators/shrinkage/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Measure a test print and get the scale percentage that makes your parts come out the size you designed."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which materials shrink the most?", "acceptedAnswer": {"@type": "Answer", "text": "Generally ABS, ASA, nylon and PC shrink more than PLA and PETG. Measure each material you use for precise parts."}}, {"@type": "Question", "name": "Should X, Y and Z use the same scale?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. Z often behaves differently from X and Y, so measure all three if exact height matters."}}, {"@type": "Question", "name": "My holes are too small. Is that shrinkage?", "acceptedAnswer": {"@type": "Answer", "text": "Partly, but small holes also close up for other reasons. Many slicers have a separate hole or XY compensation setting for that."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Filament<span>Math</span></a>
+<nav><a href="../../calculators/">Calculators</a><a href="../../materials/">Materials</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p>
+<h1>Shrinkage Compensation Calculator</h1>
+<p class="lead">Plastic shrinks as it cools, some materials more than others. Print a test, measure it and scale your parts to come out the size you designed.</p>
+<section class="tool">
+<form class="calc" data-calc="shrinkage" autocomplete="off">
+<label>Designed size <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="design" value="100"></label>
+<label>Measured X <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="mx" value="99.3"></label>
+<label>Measured Y <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="my" value=""><small>Optional</small></label>
+<label>Measured Z <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="mz" value=""><small>Optional</small></label>
+</form>
+<div id="result" aria-live="polite"></div>
+<div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
+<p class="note">Your inputs are saved in this browser so they're here next time.</p>
+</section>
+<div class="ad-slot"></div>
+<h2>Step by step</h2><ol class="steps"><li>Calibrate E-steps and flow first, so you measure shrinkage and not over-extrusion.</li><li>Print a 100 mm test bar or cube in the material you want to correct.</li><li>Let it cool fully to room temperature, then measure it with calipers.</li><li>Enter the scale in your slicer&#x27;s scale or shrinkage compensation setting.</li></ol>
+<h2>How it works</h2>
+<div class="formula">scale % = designed size ÷ measured size × 100</div>
+<p>Longer test parts give more accurate results, because a 0.1 mm caliper error matters less on 100 mm than on 20 mm.</p>
+<h2>Worked example</h2>
+<p>A 100 mm test bar measures 99.3 mm. The scale is 100 ÷ 99.3 × 100 = <strong>100.70%</strong>.</p>
+
+<h2>Questions</h2>
+<details><summary>Which materials shrink the most?</summary><p>Generally ABS, ASA, nylon and PC shrink more than PLA and PETG. Measure each material you use for precise parts.</p></details><details><summary>Should X, Y and Z use the same scale?</summary><p>Not always. Z often behaves differently from X and Y, so measure all three if exact height matters.</p></details><details><summary>My holes are too small. Is that shrinkage?</summary><p>Partly, but small holes also close up for other reasons. Many slicers have a separate hole or XY compensation setting for that.</p></details>
+<h2>Related calculators</h2>
+<ul class="grid"><li><a href="../../calculators/flow-rate/"><strong>Flow Rate (Extrusion Multiplier) Calculator</strong><span>Measure a thin wall, get the right flow.</span></a></li><li><a href="../../calculators/e-steps/"><strong>E-steps Calibration Calculator</strong><span>Mark, extrude 100 mm, measure, done.</span></a></li></ul>
+<script src="../../static/calc-core.js"></script>
+<script src="../../static/app.js"></script>
+</main>
+<footer class="site"><div class="wrap">
+<p><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></p>
+<p>© 2026 FilamentMath. Free 3D printing calculators. Results are estimates; check them before relying on them.</p>
+</div></footer>
+</body>
+</html>

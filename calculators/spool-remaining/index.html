@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much Filament Is Left on My Spool? – Calculator</title>
+<meta name="description" content="Weigh your spool and find out how many grams and metres of filament are left, and whether it is enough for your next print.">
+
+<link rel="canonical" href="https://filamentmath.com/calculators/spool-remaining/">
+<meta property="og:title" content="How Much Filament Is Left on My Spool? – Calculator">
+<meta property="og:description" content="Weigh your spool and find out how many grams and metres of filament are left, and whether it is enough for your next print.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://filamentmath.com/calculators/spool-remaining/">
+<link rel="stylesheet" href="../../static/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Spool Remaining Calculator", "url": "https://filamentmath.com/calculators/spool-remaining/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Weigh your spool and find out how many grams and metres of filament are left, and whether it is enough for your next print."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does an empty filament spool weigh?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the brand and material. Plastic spools are often around 150\u2013250 g and cardboard spools are lighter. Weigh an empty one of the same brand for an exact figure."}}, {"@type": "Question", "name": "Should I leave a safety margin?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Leave 5\u201310% extra for purging, skirts and the filament left in the tube and extruder."}}, {"@type": "Question", "name": "Can I swap spools mid-print?", "acceptedAnswer": {"@type": "Answer", "text": "Most printers can pause for a filament change, but the seam may show. It is easier to check the spool before you start."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Filament<span>Math</span></a>
+<nav><a href="../../calculators/">Calculators</a><a href="../../materials/">Materials</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p>
+<h1>Spool Remaining Calculator</h1>
+<p class="lead">Running out mid-print wastes hours. Put the spool on a kitchen scale and check whether what&#x27;s left is enough.</p>
+<section class="tool">
+<form class="calc" data-calc="spoolRemaining" autocomplete="off">
+<label>Spool weight on the scale <small>(g)</small><input type="number" inputmode="decimal" step="any" name="weighed" value="450"></label>
+<label>Empty spool weight <small>(g)</small><input type="number" inputmode="decimal" step="any" name="emptySpool" value="200"><small>Weigh an empty spool of the same brand</small></label>
+<label>Material<select name="material"><option value="pla" selected>PLA</option><option value="petg">PETG</option><option value="abs">ABS</option><option value="asa">ASA</option><option value="tpu">TPU</option><option value="nylon">Nylon (PA)</option><option value="pc">Polycarbonate (PC)</option></select></label>
+<label>Diameter<select name="diameter"><option value="1.75" selected>1.75 mm</option><option value="2.85">2.85 mm</option></select></label>
+<label>Next print needs <small>(g)</small><input type="number" inputmode="decimal" step="any" name="needed" value="100"><small>Optional, from your slicer</small></label>
+<label>Custom density <small>(g/cm³)</small><input type="number" inputmode="decimal" step="any" name="density" value=""><small>Leave empty for the default</small></label>
+</form>
+<div id="result" aria-live="polite"></div>
+<div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
+<p class="note">Your inputs are saved in this browser so they're here next time.</p>
+</section>
+<div class="ad-slot"></div>
+
+<h2>How it works</h2>
+<div class="formula">filament left (g) = weighed spool − empty spool
+length left (m)   = grams ÷ (density × π × d² ÷ 4)</div>
+<p>The weak point is the empty spool weight. Plastic and cardboard spools differ a lot between brands, so the best number is an empty spool of the same brand on the same scale. Keep one empty spool of each brand you use.</p>
+<h2>Worked example</h2>
+<p>A PLA spool weighs 450 g and an empty spool of that brand weighs 200 g. That leaves <strong>250 g</strong>, about <strong>84 m</strong> at 1.75 mm, which is enough for a 100 g print with 150 g to spare.</p>
+
+<h2>Questions</h2>
+<details><summary>How much does an empty filament spool weigh?</summary><p>It depends on the brand and material. Plastic spools are often around 150–250 g and cardboard spools are lighter. Weigh an empty one of the same brand for an exact figure.</p></details><details><summary>Should I leave a safety margin?</summary><p>Yes. Leave 5–10% extra for purging, skirts and the filament left in the tube and extruder.</p></details><details><summary>Can I swap spools mid-print?</summary><p>Most printers can pause for a filament change, but the seam may show. It is easier to check the spool before you start.</p></details>
+<h2>Related calculators</h2>
+<ul class="grid"><li><a href="../../calculators/filament-length/"><strong>Filament Weight to Length Converter</strong><span>Grams to metres and back, for every common material.</span></a></li><li><a href="../../calculators/3d-print-cost/"><strong>3D Print Cost Calculator</strong><span>Filament, power, wear, failures and labor in one number.</span></a></li></ul>
+<script src="../../static/calc-core.js"></script>
+<script src="../../static/app.js"></script>
+</main>
+<footer class="site"><div class="wrap">
+<p><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></p>
+<p>© 2026 FilamentMath. Free 3D printing calculators. Results are estimates; check them before relying on them.</p>
+</div></footer>
+</body>
+</html>

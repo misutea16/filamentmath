@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klipper Rotation Distance Calculator (from steps/mm or calibration)</title>
+<meta name="description" content="Convert Marlin steps/mm to Klipper rotation_distance, or correct rotation_distance from a measured extrusion test.">
+
+<link rel="canonical" href="https://filamentmath.com/calculators/rotation-distance/">
+<meta property="og:title" content="Klipper Rotation Distance Calculator (from steps/mm or calibration)">
+<meta property="og:description" content="Convert Marlin steps/mm to Klipper rotation_distance, or correct rotation_distance from a measured extrusion test.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://filamentmath.com/calculators/rotation-distance/">
+<link rel="stylesheet" href="../../static/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Klipper Rotation Distance Calculator", "url": "https://filamentmath.com/calculators/rotation-distance/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert Marlin steps/mm to Klipper rotation_distance, or correct rotation_distance from a measured extrusion test."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do I put the value?", "acceptedAnswer": {"@type": "Answer", "text": "In printer.cfg, under the [extruder] section (or the axis stepper section), as rotation_distance: followed by the number. Then restart Klipper."}}, {"@type": "Question", "name": "Does the microstep setting change rotation_distance?", "acceptedAnswer": {"@type": "Answer", "text": "No. In Klipper rotation_distance is independent of microsteps, so you can change microsteps without recalculating."}}, {"@type": "Question", "name": "Why does my value differ from the manufacturer's?", "acceptedAnswer": {"@type": "Answer", "text": "Gear wear and filament grip vary between units. The measured value is the one that matches your printer."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Filament<span>Math</span></a>
+<nav><a href="../../calculators/">Calculators</a><a href="../../materials/">Materials</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p>
+<h1>Klipper Rotation Distance Calculator</h1>
+<p class="lead">Klipper uses rotation_distance instead of steps/mm. Convert your old Marlin value, or correct it with a measured test.</p>
+<section class="tool">
+<form class="calc" data-calc="rotationDistance" autocomplete="off">
+<label>Method<select name="mode"><option value="convert" selected>Convert from steps/mm</option><option value="calibrate">Correct by measurement</option></select></label>
+<fieldset data-mode="convert">
+<label>Steps per mm<input type="number" inputmode="decimal" step="any" name="stepsPerMm" value="93"></label>
+<label>Full steps per rotation<input type="number" inputmode="decimal" step="any" name="fullSteps" value="200"><small>200 for a 1.8° motor, 400 for 0.9°</small></label>
+<label>Microsteps<input type="number" inputmode="decimal" step="any" name="microsteps" value="16"></label>
+</fieldset>
+<fieldset data-mode="calibrate">
+<label>Current rotation_distance<input type="number" inputmode="decimal" step="any" name="oldRd" value="33.5"></label>
+<label>Requested length <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="requested" value="100"></label>
+<label>Measured length <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="actual" value="97"></label>
+</fieldset>
+</form>
+<div id="result" aria-live="polite"></div>
+<div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
+<p class="note">Your inputs are saved in this browser so they're here next time.</p>
+</section>
+<div class="ad-slot"></div>
+
+<h2>How it works</h2>
+<p>These are the formulas from Klipper's own documentation:</p>
+<div class="formula">rotation_distance = full_steps × microsteps ÷ steps_per_mm
+new rotation_distance = old × actual ÷ requested</div>
+<p>Note that the correction runs the opposite way to E-steps: if the extruder pushes too little, rotation_distance goes <em>down</em>.</p>
+<h2>Worked example</h2>
+<p>Converting: a Marlin extruder at 93 steps/mm with a 200-step motor and 16 microsteps gives 200 × 16 ÷ 93 = <strong>34.41</strong>.</p>
+<p>Correcting: with rotation_distance 33.5 you ask for 100 mm and measure 97 mm. The new value is 33.5 × 97 ÷ 100 = <strong>32.50</strong>.</p>
+
+<h2>Questions</h2>
+<details><summary>Where do I put the value?</summary><p>In printer.cfg, under the [extruder] section (or the axis stepper section), as rotation_distance: followed by the number. Then restart Klipper.</p></details><details><summary>Does the microstep setting change rotation_distance?</summary><p>No. In Klipper rotation_distance is independent of microsteps, so you can change microsteps without recalculating.</p></details><details><summary>Why does my value differ from the manufacturer&#x27;s?</summary><p>Gear wear and filament grip vary between units. The measured value is the one that matches your printer.</p></details>
+<h2>Related calculators</h2>
+<ul class="grid"><li><a href="../../calculators/e-steps/"><strong>E-steps Calibration Calculator</strong><span>Mark, extrude 100 mm, measure, done.</span></a></li><li><a href="../../calculators/flow-rate/"><strong>Flow Rate (Extrusion Multiplier) Calculator</strong><span>Measure a thin wall, get the right flow.</span></a></li></ul>
+<script src="../../static/calc-core.js"></script>
+<script src="../../static/app.js"></script>
+</main>
+<footer class="site"><div class="wrap">
+<p><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></p>
+<p>© 2026 FilamentMath. Free 3D printing calculators. Results are estimates; check them before relying on them.</p>
+</div></footer>
+</body>
+</html>

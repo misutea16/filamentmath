@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Print Cost Calculator – Filament, Electricity and Labor</title>
+<meta name="description" content="Work out the true cost of a 3D print: filament, electricity, printer wear, failed prints and your time. Free, no sign-up.">
+
+<link rel="canonical" href="https://filamentmath.com/calculators/3d-print-cost/">
+<meta property="og:title" content="3D Print Cost Calculator – Filament, Electricity and Labor">
+<meta property="og:description" content="Work out the true cost of a 3D print: filament, electricity, printer wear, failed prints and your time. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://filamentmath.com/calculators/3d-print-cost/">
+<link rel="stylesheet" href="../../static/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "3D Print Cost Calculator", "url": "https://filamentmath.com/calculators/3d-print-cost/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Work out the true cost of a 3D print: filament, electricity, printer wear, failed prints and your time. Free, no sign-up."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost to 3D print?", "acceptedAnswer": {"@type": "Answer", "text": "Material alone is usually a few cents to a few dollars for a typical FDM print. Once you add power, wear and failures, expect roughly 30\u201350% on top of the filament. Your own time is usually the largest cost if you sell prints."}}, {"@type": "Question", "name": "Does electricity add much?", "acceptedAnswer": {"@type": "Answer", "text": "Not much for most FDM printers. A printer averaging 120 W for 5 hours uses 0.6 kWh, about 10 cents at $0.17/kWh. Heated chambers and large beds use more."}}, {"@type": "Question", "name": "Where do I find how many grams a print uses?", "acceptedAnswer": {"@type": "Answer", "text": "Every common slicer (PrusaSlicer, Cura, OrcaSlicer, Bambu Studio) shows the filament weight in grams after slicing, usually in the print summary or preview panel."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Filament<span>Math</span></a>
+<nav><a href="../../calculators/">Calculators</a><a href="../../materials/">Materials</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p>
+<h1>3D Print Cost Calculator</h1>
+<p class="lead">Most people only count the filament. This calculator adds electricity, printer wear, failed prints and your own time, so you know what a print really costs before you price it.</p>
+<section class="tool">
+<form class="calc" data-calc="cost" autocomplete="off">
+<label>Filament used <small>(g)</small><input type="number" inputmode="decimal" step="any" name="grams" value="85"><small>From your slicer&#x27;s print summary</small></label>
+<label>Print time <small>(hours)</small><input type="number" inputmode="decimal" step="any" name="hours" value="5"></label>
+<label>Spool price<input type="number" inputmode="decimal" step="any" name="spoolPrice" value="20"></label>
+<label>Spool weight <small>(g)</small><input type="number" inputmode="decimal" step="any" name="spoolGrams" value="1000"><small>Net filament, not the spool</small></label>
+<label>Average printer power <small>(W)</small><input type="number" inputmode="decimal" step="any" name="watts" value="120"><small>Measure with a smart plug if you can</small></label>
+<label>Electricity price <small>(per kWh)</small><input type="number" inputmode="decimal" step="any" name="kwhPrice" value="0.17"></label>
+<label>Printer price<input type="number" inputmode="decimal" step="any" name="printerPrice" value="400"></label>
+<label>Expected printer life <small>(hours)</small><input type="number" inputmode="decimal" step="any" name="lifeHours" value="5000"></label>
+<label>Failed print allowance <small>(%)</small><input type="number" inputmode="decimal" step="any" name="failRate" value="10"></label>
+<label>Hands-on time <small>(minutes)</small><input type="number" inputmode="decimal" step="any" name="laborMinutes" value="10"><small>Setup, removal, cleanup</small></label>
+<label>Your hourly rate <small>(per hour)</small><input type="number" inputmode="decimal" step="any" name="laborRate" value="15"><small>Use 0 for a hobby print</small></label>
+<label>Markup <small>(%)</small><input type="number" inputmode="decimal" step="any" name="markup" value="0"><small>Optional, for a quick price</small></label>
+<label>Currency symbol<input type="text" name="currency" value="$" maxlength="4"><small>Any symbol: $, €, £, ₺</small></label>
+</form>
+<div id="result" aria-live="polite"></div>
+<div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
+<p class="note">Your inputs are saved in this browser so they're here next time.</p>
+</section>
+<div class="ad-slot"></div>
+
+<h2>How it works</h2>
+<p>The calculator adds five parts:</p>
+<div class="formula">filament    = grams × spool price ÷ spool grams
+electricity = hours × watts ÷ 1000 × price per kWh
+wear        = printer price ÷ printer life × hours
+cost        = (filament + electricity + wear) × (1 + failure %) + labor</div>
+<p>Wear spreads the price of the printer over its working life. It is a rough number, but leaving it out makes every print look cheaper than it is. The failure allowance covers the prints that go in the bin.</p>
+<h2>Worked example</h2>
+<p>An 85 g PLA print from a $20 / 1 kg spool takes 5 hours on a 120 W printer, with electricity at $0.17 per kWh:</p>
+<ul><li>Filament: 85 × 20 ÷ 1000 = <strong>$1.70</strong></li>
+<li>Electricity: 5 × 120 ÷ 1000 × 0.17 = <strong>$0.10</strong></li>
+<li>Wear on a $400 printer that lasts 5,000 hours: 400 ÷ 5000 × 5 = <strong>$0.40</strong></li>
+<li>With a 10% failure allowance: 2.20 × 1.1 = <strong>$2.42</strong></li>
+<li>Plus 10 minutes of work at $15/hour: <strong>$4.92 total</strong></li></ul>
+<p>Labor is the biggest part. That is normal for small prints and the reason hobby prints feel cheap while sold prints need a real price.</p>
+
+<h2>Questions</h2>
+<details><summary>How much does it cost to 3D print?</summary><p>Material alone is usually a few cents to a few dollars for a typical FDM print. Once you add power, wear and failures, expect roughly 30–50% on top of the filament. Your own time is usually the largest cost if you sell prints.</p></details><details><summary>Does electricity add much?</summary><p>Not much for most FDM printers. A printer averaging 120 W for 5 hours uses 0.6 kWh, about 10 cents at $0.17/kWh. Heated chambers and large beds use more.</p></details><details><summary>Where do I find how many grams a print uses?</summary><p>Every common slicer (PrusaSlicer, Cura, OrcaSlicer, Bambu Studio) shows the filament weight in grams after slicing, usually in the print summary or preview panel.</p></details>
+<h2>Related calculators</h2>
+<ul class="grid"><li><a href="../../calculators/selling-price/"><strong>3D Print Selling Price Calculator</strong><span>A price that covers fees and keeps your margin.</span></a></li><li><a href="../../calculators/electricity-cost/"><strong>3D Printer Electricity Cost Calculator</strong><span>Power cost per print, month and year.</span></a></li><li><a href="../../calculators/filament-length/"><strong>Filament Weight to Length Converter</strong><span>Grams to metres and back, for every common material.</span></a></li></ul>
+<script src="../../static/calc-core.js"></script>
+<script src="../../static/app.js"></script>
+</main>
+<footer class="site"><div class="wrap">
+<p><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></p>
+<p>© 2026 FilamentMath. Free 3D printing calculators. Results are estimates; check them before relying on them.</p>
+</div></footer>
+</body>
+</html>

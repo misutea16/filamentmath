@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Printer Electricity Cost Calculator – Per Print, Month and Year</title>
+<meta name="description" content="See how much electricity your 3D printer uses per print, per month and per year. Enter real power, print time and your price per kWh.">
+
+<link rel="canonical" href="https://filamentmath.com/calculators/electricity-cost/">
+<meta property="og:title" content="3D Printer Electricity Cost Calculator – Per Print, Month and Year">
+<meta property="og:description" content="See how much electricity your 3D printer uses per print, per month and per year. Enter real power, print time and your price per kWh.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://filamentmath.com/calculators/electricity-cost/">
+<link rel="stylesheet" href="../../static/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "3D Printer Electricity Cost Calculator", "url": "https://filamentmath.com/calculators/electricity-cost/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "See how much electricity your 3D printer uses per print, per month and per year. Enter real power, print time and your price per kWh."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many watts does a 3D printer use?", "acceptedAnswer": {"@type": "Answer", "text": "It varies by printer, bed size and temperatures. Use a smart plug to measure your own average instead of trusting a typical figure."}}, {"@type": "Question", "name": "Does the heated bed use most of the power?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. Heating the bed takes the most power, and it keeps cycling during the print. Higher bed temperatures for ABS or PC use noticeably more than PLA."}}, {"@type": "Question", "name": "Does an enclosure save electricity?", "acceptedAnswer": {"@type": "Answer", "text": "It can, because the bed and hotend lose less heat. It also helps ABS and ASA prints, which like a warm chamber."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../">Filament<span>Math</span></a>
+<nav><a href="../../calculators/">Calculators</a><a href="../../materials/">Materials</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p>
+<h1>3D Printer Electricity Cost Calculator</h1>
+<p class="lead">Electricity is usually a small part of a print&#x27;s cost, but long prints and heated enclosures add up. Find out what yours costs.</p>
+<section class="tool">
+<form class="calc" data-calc="electricity" autocomplete="off">
+<label>Average power <small>(W)</small><input type="number" inputmode="decimal" step="any" name="watts" value="120"><small>Average while printing, not the PSU rating</small></label>
+<label>Print time <small>(hours)</small><input type="number" inputmode="decimal" step="any" name="hours" value="5"></label>
+<label>Electricity price <small>(per kWh)</small><input type="number" inputmode="decimal" step="any" name="kwhPrice" value="0.17"></label>
+<label>Printing per month <small>(hours)</small><input type="number" inputmode="decimal" step="any" name="monthlyHours" value="100"><small>Optional</small></label>
+<label>Currency symbol<input type="text" name="currency" value="$" maxlength="4"><small>Any symbol: $, €, £, ₺</small></label>
+</form>
+<div id="result" aria-live="polite"></div>
+<div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
+<p class="note">Your inputs are saved in this browser so they're here next time.</p>
+</section>
+<div class="ad-slot"></div>
+
+<h2>How it works</h2>
+<div class="formula">energy (kWh) = watts × hours ÷ 1000
+cost         = energy × price per kWh</div>
+<p>The number on the power supply label is its maximum, not what the printer uses. A printer draws the most while heating the bed, then much less. The most accurate figure comes from a cheap smart plug with energy monitoring left on for a full print.</p>
+<h2>Worked example</h2>
+<p>A printer averaging 120 W for a 5-hour print uses 120 × 5 ÷ 1000 = <strong>0.6 kWh</strong>. At $0.17 per kWh that's <strong>$0.10</strong>. Printing 100 hours a month costs about $2.04 a month, or $24.48 a year.</p>
+
+<h2>Questions</h2>
+<details><summary>How many watts does a 3D printer use?</summary><p>It varies by printer, bed size and temperatures. Use a smart plug to measure your own average instead of trusting a typical figure.</p></details><details><summary>Does the heated bed use most of the power?</summary><p>Usually, yes. Heating the bed takes the most power, and it keeps cycling during the print. Higher bed temperatures for ABS or PC use noticeably more than PLA.</p></details><details><summary>Does an enclosure save electricity?</summary><p>It can, because the bed and hotend lose less heat. It also helps ABS and ASA prints, which like a warm chamber.</p></details>
+<h2>Related calculators</h2>
+<ul class="grid"><li><a href="../../calculators/3d-print-cost/"><strong>3D Print Cost Calculator</strong><span>Filament, power, wear, failures and labor in one number.</span></a></li><li><a href="../../calculators/selling-price/"><strong>3D Print Selling Price Calculator</strong><span>A price that covers fees and keeps your margin.</span></a></li></ul>
+<script src="../../static/calc-core.js"></script>
+<script src="../../static/app.js"></script>
+</main>
+<footer class="site"><div class="wrap">
+<p><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></p>
+<p>© 2026 FilamentMath. Free 3D printing calculators. Results are estimates; check them before relying on them.</p>
+</div></footer>
+</body>
+</html>
