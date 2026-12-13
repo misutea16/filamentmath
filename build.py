@@ -13,6 +13,7 @@ import math
 import re
 import shutil
 import sys
+from urllib.parse import urlparse
 from pathlib import Path
 
 import art as A
@@ -20,7 +21,7 @@ import content as C
 
 # ---- Settings to fill in before going live -------------------------------
 SITE_NAME = "FilamentMath"                # change if you buy a different domain
-BASE_URL = "https://filamentmath.com"     # your real domain, no trailing slash
+BASE_URL = "https://misutea16.github.io/filamentmath"  # live address, no trailing slash; change to your domain once you buy one
 CONTACT_EMAIL = ""                        # e.g. hello@yourdomain.com
 ADSENSE_CLIENT = ""                       # e.g. ca-pub-1234567890123456, once AdSense approves the site
 CNAME = ""                                # same domain without https://, for GitHub Pages
@@ -314,8 +315,11 @@ def legal():
 def not_found():
     body = band("Page not found", "That page doesn't exist.") + \
         '<div class="wrap narrow"><p>Try the <a href="/calculators/">list of calculators</a>.</p></div>'
-    # GitHub Pages serves 404.html at any path, so it keeps root links.
+    # GitHub Pages serves 404.html at any path, so it keeps root links, under the site's folder if it has one.
     doc = page("404.html", f"Page not found – {SITE_NAME}", "Page not found.", body, 0, relative=PREVIEW)
+    if not PREVIEW:
+        site_path = urlparse(BASE_URL).path.rstrip("/")
+        doc = re.sub(r'(href|src)="/(?!/)', rf'\1="{site_path}/', doc)
     (OUT / "404.html").write_text(doc, encoding="utf-8")
 
 
