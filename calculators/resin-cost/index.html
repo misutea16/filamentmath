@@ -11,20 +11,22 @@
 <meta property="og:description" content="Calculate what a resin print costs from your slicer&#x27;s volume, the bottle price, failed prints and consumables such as IPA and gloves.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://filamentmath.com/calculators/resin-cost/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../../static/style.css">
+<link rel="stylesheet" href="../../static/theme-atolye.css">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Resin Print Cost Calculator", "url": "https://filamentmath.com/calculators/resin-cost/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate what a resin print costs from your slicer's volume, the bottle price, failed prints and consumables such as IPA and gloves."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is resin printing more expensive than FDM?", "acceptedAnswer": {"@type": "Answer", "text": "Per gram of plastic, usually yes, and you also pay for IPA, gloves and screen or FEP film replacements. For small detailed models the difference is often small."}}, {"@type": "Question", "name": "Does hollowing save resin?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Hollowing a solid model with drain holes can cut resin use a lot. Recalculate with the hollowed volume from your slicer."}}, {"@type": "Question", "name": "Do I include supports?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Supports are resin you pay for. Use the slicer's volume after supports are generated."}}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Filament<span>Math</span></a>
+<a class="brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" style="fill:var(--acc)"/><circle cx="14" cy="14" r="8" style="fill:var(--head-bg)"/><circle cx="14" cy="14" r="3" style="fill:var(--acc)"/></svg>Filament<span>Math</span></a>
 <nav><a href="../../calculators/">Calculators</a><a href="../../materials/">Materials</a></nav>
 </div></header>
-<main class="wrap">
-<p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p>
-<h1>Resin Print Cost Calculator</h1>
-<p class="lead">Resin printing has hidden costs: supports, failed plates, IPA and gloves. Include them to get a real cost per model.</p>
-<section class="tool">
+<main>
+<section class="pagehead"><div class="wrap"><div><p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p><h1>Resin Print Cost Calculator</h1><p class="lead">Resin printing has hidden costs: supports, failed plates, IPA and gloves. Include them to get a real cost per model.</p></div><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><rect class="i2" x="14" y="16" width="14" height="22" rx="3"/><rect class="i3" x="17" y="11" width="8" height="6" rx="1"/><path class="i1" d="M35 20c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z"/></svg></div></section>
+<div class="wrap narrow">
+<section class="tool"><div class="tool-grid">
 <form class="calc" data-calc="resin" autocomplete="off">
 <label>Resin volume <small>(ml)</small><input type="number" inputmode="decimal" step="any" name="volume" value="50"><small>From your slicer, including supports</small></label>
 <label>Bottle price<input type="number" inputmode="decimal" step="any" name="bottlePrice" value="30"></label>
@@ -33,10 +35,12 @@
 <label>Consumables <small>(%)</small><input type="number" inputmode="decimal" step="any" name="consumables" value="5"><small>IPA, gloves, paper towels, FEP wear</small></label>
 <label>Currency symbol<input type="text" name="currency" value="$" maxlength="4"><small>Any symbol: $, €, £, ₺</small></label>
 </form>
+<div>
 <div id="result" aria-live="polite"></div>
 <div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
 <p class="note">Your inputs are saved in this browser so they're here next time.</p>
-</section>
+</div>
+</div></section>
 <div class="ad-slot"></div>
 
 <h2>How it works</h2>
@@ -49,7 +53,8 @@ total = resin × (1 + failure %) × (1 + consumables %)</div>
 <h2>Questions</h2>
 <details><summary>Is resin printing more expensive than FDM?</summary><p>Per gram of plastic, usually yes, and you also pay for IPA, gloves and screen or FEP film replacements. For small detailed models the difference is often small.</p></details><details><summary>Does hollowing save resin?</summary><p>Yes. Hollowing a solid model with drain holes can cut resin use a lot. Recalculate with the hollowed volume from your slicer.</p></details><details><summary>Do I include supports?</summary><p>Yes. Supports are resin you pay for. Use the slicer&#x27;s volume after supports are generated.</p></details>
 <h2>Related calculators</h2>
-<ul class="grid"><li><a href="../../calculators/3d-print-cost/"><strong>3D Print Cost Calculator</strong><span>Filament, power, wear, failures and labor in one number.</span></a></li><li><a href="../../calculators/selling-price/"><strong>3D Print Selling Price Calculator</strong><span>A price that covers fees and keeps your margin.</span></a></li></ul>
+<ul class="grid"><li><a href="../../calculators/3d-print-cost/"><svg class="" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><ellipse class="i2" cx="24" cy="33" rx="13" ry="5"/><rect class="i2" x="11" y="27" width="26" height="6"/><ellipse class="i1" cx="24" cy="27" rx="13" ry="5"/><rect class="i1" x="11" y="19" width="26" height="8"/><ellipse class="i3" cx="24" cy="19" rx="13" ry="5"/></svg><div><strong>3D Print Cost Calculator</strong><span>Filament, power, wear, failures and labor in one number.</span></div></a></li><li><a href="../../calculators/selling-price/"><svg class="" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><path class="i1" d="M10 22V11h11l17 17-11 11z"/><circle class="ibg" cx="16" cy="17" r="2.8"/><path class="l3" d="M22 28l6-6" stroke-width="3" stroke-linecap="round"/></svg><div><strong>3D Print Selling Price Calculator</strong><span>A price that covers fees and keeps your margin.</span></div></a></li></ul>
+</div>
 <script src="../../static/calc-core.js"></script>
 <script src="../../static/app.js"></script>
 </main>

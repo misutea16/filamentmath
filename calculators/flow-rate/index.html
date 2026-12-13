@@ -11,20 +11,22 @@
 <meta property="og:description" content="Measure a single-wall cube and get the corrected flow rate or extrusion multiplier for your filament.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://filamentmath.com/calculators/flow-rate/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../../static/style.css">
+<link rel="stylesheet" href="../../static/theme-atolye.css">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Flow Rate (Extrusion Multiplier) Calculator", "url": "https://filamentmath.com/calculators/flow-rate/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Measure a single-wall cube and get the corrected flow rate or extrusion multiplier for your filament."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Flow rate or extrusion multiplier?", "acceptedAnswer": {"@type": "Answer", "text": "They are the same setting. Cura calls it flow (%), PrusaSlicer calls it extrusion multiplier (1.0 = 100%)."}}, {"@type": "Question", "name": "Do I calibrate flow for every spool?", "acceptedAnswer": {"@type": "Answer", "text": "Per filament type and brand is usually enough. A new brand or a very different color can need a quick check."}}, {"@type": "Question", "name": "My walls are uneven. What now?", "acceptedAnswer": {"@type": "Answer", "text": "Average several measurements. Very uneven walls point to a mechanical issue, such as a partial clog or a loose extruder, rather than flow."}}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Filament<span>Math</span></a>
+<a class="brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" style="fill:var(--acc)"/><circle cx="14" cy="14" r="8" style="fill:var(--head-bg)"/><circle cx="14" cy="14" r="3" style="fill:var(--acc)"/></svg>Filament<span>Math</span></a>
 <nav><a href="../../calculators/">Calculators</a><a href="../../materials/">Materials</a></nav>
 </div></header>
-<main class="wrap">
-<p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p>
-<h1>Flow Rate (Extrusion Multiplier) Calculator</h1>
-<p class="lead">Every filament flows a little differently. A single-wall test and a pair of calipers give you the right flow rate in a few minutes.</p>
-<section class="tool">
+<main>
+<section class="pagehead"><div class="wrap"><div><p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p><h1>Flow Rate (Extrusion Multiplier) Calculator</h1><p class="lead">Every filament flows a little differently. A single-wall test and a pair of calipers give you the right flow rate in a few minutes.</p></div><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><path class="i2" d="M16 8h16v10l-5 8h-6l-5-8z"/><rect class="i1" x="10" y="31" width="28" height="3.5" rx="1.5"/><rect class="i3" x="10" y="36.5" width="28" height="3.5" rx="1.5"/></svg></div></section>
+<div class="wrap narrow">
+<section class="tool"><div class="tool-grid">
 <form class="calc" data-calc="flow" autocomplete="off">
 <label>Current flow <small>(%)</small><input type="number" inputmode="decimal" step="any" name="currentFlow" value="100"></label>
 <label>Line width in slicer <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="expected" value="0.45"></label>
@@ -33,10 +35,12 @@
 <label>Measurement 3 <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="m3" value=""></label>
 <label>Measurement 4 <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="m4" value=""></label>
 </form>
+<div>
 <div id="result" aria-live="polite"></div>
 <div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
 <p class="note">Your inputs are saved in this browser so they're here next time.</p>
-</section>
+</div>
+</div></section>
 <div class="ad-slot"></div>
 <h2>Step by step</h2><ol class="steps"><li>Calibrate E-steps or rotation distance first.</li><li>Print a 20 mm cube in vase or spiral mode with one perimeter and no top layers.</li><li>Measure the wall with calipers on all four sides, away from the corners.</li><li>Enter the measurements. Empty fields are ignored.</li></ol>
 <h2>How it works</h2>
@@ -48,7 +52,8 @@
 <h2>Questions</h2>
 <details><summary>Flow rate or extrusion multiplier?</summary><p>They are the same setting. Cura calls it flow (%), PrusaSlicer calls it extrusion multiplier (1.0 = 100%).</p></details><details><summary>Do I calibrate flow for every spool?</summary><p>Per filament type and brand is usually enough. A new brand or a very different color can need a quick check.</p></details><details><summary>My walls are uneven. What now?</summary><p>Average several measurements. Very uneven walls point to a mechanical issue, such as a partial clog or a loose extruder, rather than flow.</p></details>
 <h2>Related calculators</h2>
-<ul class="grid"><li><a href="../../calculators/e-steps/"><strong>E-steps Calibration Calculator</strong><span>Mark, extrude 100 mm, measure, done.</span></a></li><li><a href="../../calculators/volumetric-flow/"><strong>Max Print Speed (Volumetric Flow) Calculator</strong><span>How fast your hotend can really print.</span></a></li></ul>
+<ul class="grid"><li><a href="../../calculators/e-steps/"><svg class="" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><rect class="i2" x="13" y="10" width="22" height="15" rx="3"/><path class="i1" d="M18 25h12l-4 9h-4z"/><rect class="i3" x="23" y="34" width="2.5" height="7"/></svg><div><strong>E-steps Calibration Calculator</strong><span>Mark, extrude 100 mm, measure, done.</span></div></a></li><li><a href="../../calculators/volumetric-flow/"><svg class="" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><path class="i2" d="M9 32a15 15 0 0 1 30 0z"/><path class="ibg" d="M15 32a9 9 0 0 1 18 0z"/><path class="l1" d="M24 32 32 20" stroke-width="3.5" stroke-linecap="round"/><circle class="i1" cx="24" cy="32" r="3"/></svg><div><strong>Max Print Speed (Volumetric Flow) Calculator</strong><span>How fast your hotend can really print.</span></div></a></li></ul>
+</div>
 <script src="../../static/calc-core.js"></script>
 <script src="../../static/app.js"></script>
 </main>

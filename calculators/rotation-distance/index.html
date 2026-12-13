@@ -11,20 +11,22 @@
 <meta property="og:description" content="Convert Marlin steps/mm to Klipper rotation_distance, or correct rotation_distance from a measured extrusion test.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://filamentmath.com/calculators/rotation-distance/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../../static/style.css">
+<link rel="stylesheet" href="../../static/theme-atolye.css">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Klipper Rotation Distance Calculator", "url": "https://filamentmath.com/calculators/rotation-distance/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert Marlin steps/mm to Klipper rotation_distance, or correct rotation_distance from a measured extrusion test."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do I put the value?", "acceptedAnswer": {"@type": "Answer", "text": "In printer.cfg, under the [extruder] section (or the axis stepper section), as rotation_distance: followed by the number. Then restart Klipper."}}, {"@type": "Question", "name": "Does the microstep setting change rotation_distance?", "acceptedAnswer": {"@type": "Answer", "text": "No. In Klipper rotation_distance is independent of microsteps, so you can change microsteps without recalculating."}}, {"@type": "Question", "name": "Why does my value differ from the manufacturer's?", "acceptedAnswer": {"@type": "Answer", "text": "Gear wear and filament grip vary between units. The measured value is the one that matches your printer."}}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Filament<span>Math</span></a>
+<a class="brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" style="fill:var(--acc)"/><circle cx="14" cy="14" r="8" style="fill:var(--head-bg)"/><circle cx="14" cy="14" r="3" style="fill:var(--acc)"/></svg>Filament<span>Math</span></a>
 <nav><a href="../../calculators/">Calculators</a><a href="../../materials/">Materials</a></nav>
 </div></header>
-<main class="wrap">
-<p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p>
-<h1>Klipper Rotation Distance Calculator</h1>
-<p class="lead">Klipper uses rotation_distance instead of steps/mm. Convert your old Marlin value, or correct it with a measured test.</p>
-<section class="tool">
+<main>
+<section class="pagehead"><div class="wrap"><div><p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p><h1>Klipper Rotation Distance Calculator</h1><p class="lead">Klipper uses rotation_distance instead of steps/mm. Convert your old Marlin value, or correct it with a measured test.</p></div><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><circle class="i2" cx="24" cy="24" r="11"/><circle class="ibg" cx="24" cy="24" r="4"/><path class="l1" d="M10 18a15 15 0 0 1 24-7" fill="none" stroke-width="3" stroke-linecap="round"/><path class="i1" d="M35 6l1 9-8-2z"/></svg></div></section>
+<div class="wrap narrow">
+<section class="tool"><div class="tool-grid">
 <form class="calc" data-calc="rotationDistance" autocomplete="off">
 <label>Method<select name="mode"><option value="convert" selected>Convert from steps/mm</option><option value="calibrate">Correct by measurement</option></select></label>
 <fieldset data-mode="convert">
@@ -38,10 +40,12 @@
 <label>Measured length <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="actual" value="97"></label>
 </fieldset>
 </form>
+<div>
 <div id="result" aria-live="polite"></div>
 <div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
 <p class="note">Your inputs are saved in this browser so they're here next time.</p>
-</section>
+</div>
+</div></section>
 <div class="ad-slot"></div>
 
 <h2>How it works</h2>
@@ -56,7 +60,8 @@ new rotation_distance = old × actual ÷ requested</div>
 <h2>Questions</h2>
 <details><summary>Where do I put the value?</summary><p>In printer.cfg, under the [extruder] section (or the axis stepper section), as rotation_distance: followed by the number. Then restart Klipper.</p></details><details><summary>Does the microstep setting change rotation_distance?</summary><p>No. In Klipper rotation_distance is independent of microsteps, so you can change microsteps without recalculating.</p></details><details><summary>Why does my value differ from the manufacturer&#x27;s?</summary><p>Gear wear and filament grip vary between units. The measured value is the one that matches your printer.</p></details>
 <h2>Related calculators</h2>
-<ul class="grid"><li><a href="../../calculators/e-steps/"><strong>E-steps Calibration Calculator</strong><span>Mark, extrude 100 mm, measure, done.</span></a></li><li><a href="../../calculators/flow-rate/"><strong>Flow Rate (Extrusion Multiplier) Calculator</strong><span>Measure a thin wall, get the right flow.</span></a></li></ul>
+<ul class="grid"><li><a href="../../calculators/e-steps/"><svg class="" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><rect class="i2" x="13" y="10" width="22" height="15" rx="3"/><path class="i1" d="M18 25h12l-4 9h-4z"/><rect class="i3" x="23" y="34" width="2.5" height="7"/></svg><div><strong>E-steps Calibration Calculator</strong><span>Mark, extrude 100 mm, measure, done.</span></div></a></li><li><a href="../../calculators/flow-rate/"><svg class="" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><path class="i2" d="M16 8h16v10l-5 8h-6l-5-8z"/><rect class="i1" x="10" y="31" width="28" height="3.5" rx="1.5"/><rect class="i3" x="10" y="36.5" width="28" height="3.5" rx="1.5"/></svg><div><strong>Flow Rate (Extrusion Multiplier) Calculator</strong><span>Measure a thin wall, get the right flow.</span></div></a></li></ul>
+</div>
 <script src="../../static/calc-core.js"></script>
 <script src="../../static/app.js"></script>
 </main>

@@ -59,6 +59,8 @@
         ["Total cost", money(cost, cur)],
         ["Price with " + fix(markup, 0) + "% markup", money(price, cur)]
       ],
+      bar: [["Filament", filament], ["Power + wear", electricity + wear],
+            ["Failures", withFail - material], ["Labor", labor]],
       values: { filament: filament, electricity: electricity, wear: wear, cost: cost, price: price }
     };
   };
@@ -129,6 +131,8 @@
              ["IPA, gloves and other consumables", money(total - resin * (1 + fail / 100), cur)],
              ["Total", money(total, cur)],
              ["Cost per ml", money(bp / bml, cur)]],
+      bar: [["Resin", resin], ["Failures", resin * fail / 100],
+            ["Consumables", total - resin * (1 + fail / 100)]],
       values: { total: total }
     };
   };
@@ -252,6 +256,7 @@
              ["Marketplace fees", money(fees, cur)],
              ["Your cost", money(c, cur)],
              ["Profit", money(profit, cur) + " (" + fix(profit / price * 100, 1) + "% of price)"]],
+      bar: [["Your cost", c], ["Fees", fees], ["Profit", profit]],
       values: { price: price, profit: profit }
     };
   };

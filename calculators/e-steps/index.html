@@ -11,30 +11,34 @@
 <meta property="og:description" content="Calibrate your extruder&#x27;s E-steps: mark the filament, extrude 100 mm, measure what&#x27;s left and get the new value with the Marlin command.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://filamentmath.com/calculators/e-steps/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../../static/style.css">
+<link rel="stylesheet" href="../../static/theme-atolye.css">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "E-steps Calibration Calculator", "url": "https://filamentmath.com/calculators/e-steps/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calibrate your extruder's E-steps: mark the filament, extrude 100 mm, measure what's left and get the new value with the Marlin command."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I calibrate E-steps or flow first?", "acceptedAnswer": {"@type": "Answer", "text": "E-steps first. E-steps fixes the extruder hardware. Flow rate then fine-tunes each filament."}}, {"@type": "Question", "name": "Why extrude slowly?", "acceptedAnswer": {"@type": "Answer", "text": "A slow feed (F100, about 1.7 mm/s) avoids slipping and pressure in the hotend, so you measure the extruder itself."}}, {"@type": "Question", "name": "Do I need to redo it for every filament?", "acceptedAnswer": {"@type": "Answer", "text": "No. E-steps belong to the extruder. Redo it only after changing the extruder, gears or motor."}}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Filament<span>Math</span></a>
+<a class="brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" style="fill:var(--acc)"/><circle cx="14" cy="14" r="8" style="fill:var(--head-bg)"/><circle cx="14" cy="14" r="3" style="fill:var(--acc)"/></svg>Filament<span>Math</span></a>
 <nav><a href="../../calculators/">Calculators</a><a href="../../materials/">Materials</a></nav>
 </div></header>
-<main class="wrap">
-<p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p>
-<h1>E-steps Calibration Calculator</h1>
-<p class="lead">If your extruder pushes too much or too little filament, every print suffers. Calibrate E-steps once and fix it at the source.</p>
-<section class="tool">
+<main>
+<section class="pagehead"><div class="wrap"><div><p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p><h1>E-steps Calibration Calculator</h1><p class="lead">If your extruder pushes too much or too little filament, every print suffers. Calibrate E-steps once and fix it at the source.</p></div><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><rect class="i2" x="13" y="10" width="22" height="15" rx="3"/><path class="i1" d="M18 25h12l-4 9h-4z"/><rect class="i3" x="23" y="34" width="2.5" height="7"/></svg></div></section>
+<div class="wrap narrow">
+<section class="tool"><div class="tool-grid">
 <form class="calc" data-calc="esteps" autocomplete="off">
 <label>Current E-steps <small>(steps/mm)</small><input type="number" inputmode="decimal" step="any" name="current" value="93"><small>Send M503 and look for M92 E…</small></label>
 <label>Mark distance <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="markDistance" value="120"><small>How far above the extruder you marked</small></label>
 <label>Extruded <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="requested" value="100"><small>What you told the printer to push</small></label>
 <label>Distance left to the mark <small>(mm)</small><input type="number" inputmode="decimal" step="any" name="remaining" value="23"><small>Measure after extruding</small></label>
 </form>
+<div>
 <div id="result" aria-live="polite"></div>
 <div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
 <p class="note">Your inputs are saved in this browser so they're here next time.</p>
-</section>
+</div>
+</div></section>
 <div class="ad-slot"></div>
 <h2>Step by step</h2><ol class="steps"><li>Heat the hotend to your normal printing temperature.</li><li>Mark the filament 120 mm above where it enters the extruder.</li><li>Send M83 (relative extrusion), then G1 E100 F100 to extrude 100 mm slowly.</li><li>Measure from the extruder entry to your mark and enter it above.</li><li>Send the M92 command shown in the result, then M500 to save it.</li></ol>
 <h2>How it works</h2>
@@ -47,7 +51,8 @@ new E-steps = current × extruded ÷ actual</div>
 <h2>Questions</h2>
 <details><summary>Should I calibrate E-steps or flow first?</summary><p>E-steps first. E-steps fixes the extruder hardware. Flow rate then fine-tunes each filament.</p></details><details><summary>Why extrude slowly?</summary><p>A slow feed (F100, about 1.7 mm/s) avoids slipping and pressure in the hotend, so you measure the extruder itself.</p></details><details><summary>Do I need to redo it for every filament?</summary><p>No. E-steps belong to the extruder. Redo it only after changing the extruder, gears or motor.</p></details>
 <h2>Related calculators</h2>
-<ul class="grid"><li><a href="../../calculators/flow-rate/"><strong>Flow Rate (Extrusion Multiplier) Calculator</strong><span>Measure a thin wall, get the right flow.</span></a></li><li><a href="../../calculators/rotation-distance/"><strong>Klipper Rotation Distance Calculator</strong><span>Steps/mm to rotation_distance, or fix it by measuring.</span></a></li></ul>
+<ul class="grid"><li><a href="../../calculators/flow-rate/"><svg class="" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><path class="i2" d="M16 8h16v10l-5 8h-6l-5-8z"/><rect class="i1" x="10" y="31" width="28" height="3.5" rx="1.5"/><rect class="i3" x="10" y="36.5" width="28" height="3.5" rx="1.5"/></svg><div><strong>Flow Rate (Extrusion Multiplier) Calculator</strong><span>Measure a thin wall, get the right flow.</span></div></a></li><li><a href="../../calculators/rotation-distance/"><svg class="" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><circle class="i2" cx="24" cy="24" r="11"/><circle class="ibg" cx="24" cy="24" r="4"/><path class="l1" d="M10 18a15 15 0 0 1 24-7" fill="none" stroke-width="3" stroke-linecap="round"/><path class="i1" d="M35 6l1 9-8-2z"/></svg><div><strong>Klipper Rotation Distance Calculator</strong><span>Steps/mm to rotation_distance, or fix it by measuring.</span></div></a></li></ul>
+</div>
 <script src="../../static/calc-core.js"></script>
 <script src="../../static/app.js"></script>
 </main>

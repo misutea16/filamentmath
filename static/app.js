@@ -42,7 +42,20 @@
     r.rows.forEach(function (row) {
       html += "<tr><th>" + esc(row[0]) + "</th><td>" + esc(row[1]) + "</td></tr>";
     });
-    out.innerHTML = html + "</table>";
+    html += "</table>";
+    if (r.bar) {
+      var sum = r.bar.reduce(function (s, b) { return s + Math.max(b[1], 0); }, 0);
+      if (sum > 0) {
+        var seg = "", leg = "";
+        r.bar.forEach(function (b, i) {
+          var pct = Math.max(b[1], 0) / sum * 100;
+          seg += '<i class="s' + (i + 1) + '" style="width:' + pct.toFixed(2) + '%"></i>';
+          leg += '<span><i class="s' + (i + 1) + '"></i>' + esc(b[0]) + " " + pct.toFixed(0) + "%</span>";
+        });
+        html += '<div class="bar" aria-hidden="true">' + seg + '</div><div class="legend">' + leg + "</div>";
+      }
+    }
+    out.innerHTML = html;
     out.setAttribute("data-text", r.main + "\n" + r.rows.map(function (x) { return x[0] + ": " + x[1]; }).join("\n"));
   }
 

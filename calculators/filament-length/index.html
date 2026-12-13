@@ -11,20 +11,22 @@
 <meta property="og:description" content="Convert filament grams to metres and back for PLA, PETG, ABS, ASA, TPU, nylon and PC at 1.75 mm or 2.85 mm.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://filamentmath.com/calculators/filament-length/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../../static/style.css">
+<link rel="stylesheet" href="../../static/theme-atolye.css">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Filament Weight to Length Converter", "url": "https://filamentmath.com/calculators/filament-length/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert filament grams to metres and back for PLA, PETG, ABS, ASA, TPU, nylon and PC at 1.75 mm or 2.85 mm."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many metres are in 1 kg of PLA?", "acceptedAnswer": {"@type": "Answer", "text": "About 335 m for 1.75 mm PLA and about 126 m for 2.85 mm PLA, using a typical density of 1.24 g/cm\u00b3."}}, {"@type": "Question", "name": "Why do different materials give different lengths?", "acceptedAnswer": {"@type": "Answer", "text": "Length depends on density. Lighter materials such as ABS (about 1.04 g/cm\u00b3) give more metres per kilogram than denser ones such as PETG (about 1.27 g/cm\u00b3)."}}, {"@type": "Question", "name": "Is 3 mm filament the same as 2.85 mm?", "acceptedAnswer": {"@type": "Answer", "text": "In practice, yes. Filament sold as 3 mm is almost always 2.85 mm, so use the 2.85 mm option."}}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Filament<span>Math</span></a>
+<a class="brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" style="fill:var(--acc)"/><circle cx="14" cy="14" r="8" style="fill:var(--head-bg)"/><circle cx="14" cy="14" r="3" style="fill:var(--acc)"/></svg>Filament<span>Math</span></a>
 <nav><a href="../../calculators/">Calculators</a><a href="../../materials/">Materials</a></nav>
 </div></header>
-<main class="wrap">
-<p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p>
-<h1>Filament Weight to Length Converter</h1>
-<p class="lead">Slicers and spool labels don&#x27;t always use the same unit. Convert between weight and length for any common filament.</p>
-<section class="tool">
+<main>
+<section class="pagehead"><div class="wrap"><div><p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p><h1>Filament Weight to Length Converter</h1><p class="lead">Slicers and spool labels don&#x27;t always use the same unit. Convert between weight and length for any common filament.</p></div><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><circle class="i1" cx="24" cy="24" r="15"/><circle class="i3" cx="24" cy="24" r="10"/><circle class="ibg" cx="24" cy="24" r="4"/><path class="l1" d="M38 30c4 3 4 8 0 10" fill="none" stroke-width="2.5" stroke-linecap="round"/></svg></div></section>
+<div class="wrap narrow">
+<section class="tool"><div class="tool-grid">
 <form class="calc" data-calc="filamentLength" autocomplete="off">
 <label>Convert<select name="mode"><option value="weight" selected>Weight → length</option><option value="length">Length → weight</option></select></label>
 <label>Amount <small>(g or m)</small><input type="number" inputmode="decimal" step="any" name="amount" value="1000"><small>Grams for weight → length, metres for the reverse</small></label>
@@ -32,10 +34,12 @@
 <label>Diameter<select name="diameter"><option value="1.75" selected>1.75 mm</option><option value="2.85">2.85 mm</option></select></label>
 <label>Custom density <small>(g/cm³)</small><input type="number" inputmode="decimal" step="any" name="density" value=""><small>Leave empty to use the material&#x27;s default</small></label>
 </form>
+<div>
 <div id="result" aria-live="polite"></div>
 <div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
 <p class="note">Your inputs are saved in this browser so they're here next time.</p>
-</section>
+</div>
+</div></section>
 <div class="ad-slot"></div>
 
 <h2>How it works</h2>
@@ -58,7 +62,8 @@ with density in g/cm³ and d in mm</div>
 <h2>Questions</h2>
 <details><summary>How many metres are in 1 kg of PLA?</summary><p>About 335 m for 1.75 mm PLA and about 126 m for 2.85 mm PLA, using a typical density of 1.24 g/cm³.</p></details><details><summary>Why do different materials give different lengths?</summary><p>Length depends on density. Lighter materials such as ABS (about 1.04 g/cm³) give more metres per kilogram than denser ones such as PETG (about 1.27 g/cm³).</p></details><details><summary>Is 3 mm filament the same as 2.85 mm?</summary><p>In practice, yes. Filament sold as 3 mm is almost always 2.85 mm, so use the 2.85 mm option.</p></details>
 <h2>Related calculators</h2>
-<ul class="grid"><li><a href="../../calculators/spool-remaining/"><strong>Spool Remaining Calculator</strong><span>Weigh the spool, know if the next print will finish.</span></a></li><li><a href="../../calculators/3d-print-cost/"><strong>3D Print Cost Calculator</strong><span>Filament, power, wear, failures and labor in one number.</span></a></li></ul>
+<ul class="grid"><li><a href="../../calculators/spool-remaining/"><svg class="" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><circle class="i1" cx="24" cy="19" r="10"/><circle class="ibg" cx="24" cy="19" r="3.5"/><rect class="i2" x="10" y="31" width="28" height="5" rx="2"/><rect class="i3" x="14" y="36" width="20" height="4" rx="1"/></svg><div><strong>Spool Remaining Calculator</strong><span>Weigh the spool, know if the next print will finish.</span></div></a></li><li><a href="../../calculators/3d-print-cost/"><svg class="" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><ellipse class="i2" cx="24" cy="33" rx="13" ry="5"/><rect class="i2" x="11" y="27" width="26" height="6"/><ellipse class="i1" cx="24" cy="27" rx="13" ry="5"/><rect class="i1" x="11" y="19" width="26" height="8"/><ellipse class="i3" cx="24" cy="19" rx="13" ry="5"/></svg><div><strong>3D Print Cost Calculator</strong><span>Filament, power, wear, failures and labor in one number.</span></div></a></li></ul>
+</div>
 <script src="../../static/calc-core.js"></script>
 <script src="../../static/app.js"></script>
 </main>

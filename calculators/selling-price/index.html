@@ -11,20 +11,22 @@
 <meta property="og:description" content="Turn your print cost into a selling price that covers marketplace fees and leaves the profit margin you want. Etsy fees pre-filled.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://filamentmath.com/calculators/selling-price/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../../static/style.css">
+<link rel="stylesheet" href="../../static/theme-atolye.css">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "3D Print Selling Price Calculator", "url": "https://filamentmath.com/calculators/selling-price/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Turn your print cost into a selling price that covers marketplace fees and leaves the profit margin you want. Etsy fees pre-filled."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I price 3D prints?", "acceptedAnswer": {"@type": "Answer", "text": "Start from your full cost, including your time, then use a price that covers marketplace fees and leaves a margin. Check similar listings to make sure the price is realistic."}}, {"@type": "Question", "name": "What margin should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Many small sellers aim for 30\u201350% of the price, but it depends on competition and how unique the design is."}}, {"@type": "Question", "name": "Do I need a license to sell prints of someone else's model?", "acceptedAnswer": {"@type": "Answer", "text": "Often yes. Many models on sharing sites are free for personal use only. Check the model's license before selling prints."}}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="../../">Filament<span>Math</span></a>
+<a class="brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" style="fill:var(--acc)"/><circle cx="14" cy="14" r="8" style="fill:var(--head-bg)"/><circle cx="14" cy="14" r="3" style="fill:var(--acc)"/></svg>Filament<span>Math</span></a>
 <nav><a href="../../calculators/">Calculators</a><a href="../../materials/">Materials</a></nav>
 </div></header>
-<main class="wrap">
-<p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p>
-<h1>3D Print Selling Price Calculator</h1>
-<p class="lead">Marketplace fees are taken from the selling price, not your cost, so adding them on top doesn&#x27;t work. This calculator gets the price that leaves you the margin you want.</p>
-<section class="tool">
+<main>
+<section class="pagehead"><div class="wrap"><div><p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a></p><h1>3D Print Selling Price Calculator</h1><p class="lead">Marketplace fees are taken from the selling price, not your cost, so adding them on top doesn&#x27;t work. This calculator gets the price that leaves you the margin you want.</p></div><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><path class="i1" d="M10 22V11h11l17 17-11 11z"/><circle class="ibg" cx="16" cy="17" r="2.8"/><path class="l3" d="M22 28l6-6" stroke-width="3" stroke-linecap="round"/></svg></div></section>
+<div class="wrap narrow">
+<section class="tool"><div class="tool-grid">
 <form class="calc" data-calc="sellingPrice" autocomplete="off">
 <label>Cost per print<input type="number" inputmode="decimal" step="any" name="cost" value="4.92"><small>From the cost calculator</small></label>
 <label>Profit margin <small>(% of price)</small><input type="number" inputmode="decimal" step="any" name="margin" value="30"></label>
@@ -33,10 +35,12 @@
 <label>Fixed fees per sale<input type="number" inputmode="decimal" step="any" name="fixedFees" value="0.2"><small>Etsy listing fee is $0.20</small></label>
 <label>Currency symbol<input type="text" name="currency" value="$" maxlength="4"><small>Any symbol: $, €, £, ₺</small></label>
 </form>
+<div>
 <div id="result" aria-live="polite"></div>
 <div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
 <p class="note">Your inputs are saved in this browser so they're here next time.</p>
-</section>
+</div>
+</div></section>
 <div class="ad-slot"></div>
 
 <h2>How it works</h2>
@@ -48,7 +52,8 @@
 <h2>Questions</h2>
 <details><summary>How do I price 3D prints?</summary><p>Start from your full cost, including your time, then use a price that covers marketplace fees and leaves a margin. Check similar listings to make sure the price is realistic.</p></details><details><summary>What margin should I use?</summary><p>Many small sellers aim for 30–50% of the price, but it depends on competition and how unique the design is.</p></details><details><summary>Do I need a license to sell prints of someone else&#x27;s model?</summary><p>Often yes. Many models on sharing sites are free for personal use only. Check the model&#x27;s license before selling prints.</p></details>
 <h2>Related calculators</h2>
-<ul class="grid"><li><a href="../../calculators/3d-print-cost/"><strong>3D Print Cost Calculator</strong><span>Filament, power, wear, failures and labor in one number.</span></a></li><li><a href="../../calculators/resin-cost/"><strong>Resin Print Cost Calculator</strong><span>Resin, failures, IPA and gloves per print.</span></a></li></ul>
+<ul class="grid"><li><a href="../../calculators/3d-print-cost/"><svg class="" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><ellipse class="i2" cx="24" cy="33" rx="13" ry="5"/><rect class="i2" x="11" y="27" width="26" height="6"/><ellipse class="i1" cx="24" cy="27" rx="13" ry="5"/><rect class="i1" x="11" y="19" width="26" height="8"/><ellipse class="i3" cx="24" cy="19" rx="13" ry="5"/></svg><div><strong>3D Print Cost Calculator</strong><span>Filament, power, wear, failures and labor in one number.</span></div></a></li><li><a href="../../calculators/resin-cost/"><svg class="" viewBox="0 0 48 48" aria-hidden="true"><circle class="ibg" cx="24" cy="24" r="24"/><rect class="i2" x="14" y="16" width="14" height="22" rx="3"/><rect class="i3" x="17" y="11" width="8" height="6" rx="1"/><path class="i1" d="M35 20c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z"/></svg><div><strong>Resin Print Cost Calculator</strong><span>Resin, failures, IPA and gloves per print.</span></div></a></li></ul>
+</div>
 <script src="../../static/calc-core.js"></script>
 <script src="../../static/app.js"></script>
 </main>
