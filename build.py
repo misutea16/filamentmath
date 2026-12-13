@@ -2,8 +2,9 @@
 """Builds the static site into dist/ (production) or preview/ (with index.html links).
 
 Usage:
-  python3 build.py            -> dist/     clean URLs, for GitHub Pages
-  python3 build.py --preview  -> preview/  links end in index.html, for opening files directly
+  python3 build.py                          -> dist/            clean URLs, for GitHub Pages
+  python3 build.py --preview                -> preview-<theme>/ links end in index.html, for opening files directly
+  python3 build.py --theme=makara [...]     pick the theme (atolye or makara; default THEME below)
 """
 import datetime
 import html
@@ -14,6 +15,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import art as A
 import content as C
 
 # ---- Settings to fill in before going live -------------------------------
@@ -22,17 +24,23 @@ BASE_URL = "https://filamentmath.com"     # your real domain, no trailing slash
 CONTACT_EMAIL = ""                        # e.g. hello@yourdomain.com
 ADSENSE_CLIENT = ""                       # e.g. ca-pub-1234567890123456, once AdSense approves the site
 CNAME = ""                                # same domain without https://, for GitHub Pages
+THEME = "atolye"                          # atolye (dark workshop) or makara (colourful spools)
 # --------------------------------------------------------------------------
 
 ROOT = Path(__file__).parent
 TODAY = datetime.date.today().isoformat()
 PREVIEW = "--preview" in sys.argv
-OUT = ROOT / ("preview" if PREVIEW else "dist")
+for _arg in sys.argv[1:]:
+    if _arg.startswith("--theme="):
+        THEME = _arg.split("=", 1)[1]
+if THEME not in A.HERO:
+    sys.exit(f"Unknown theme {THEME!r}; use one of {', '.join(A.HERO)}")
+OUT = ROOT / (f"preview-{THEME}" if PREVIEW else "dist")
 CALC_BY_SLUG = {c["slug"]: c for c in C.CALCULATORS}
 
 e = html.escape
 SEARCH_META = ('<meta name="claude:search" content="Preview of a free 3D printing calculator website. Visitors enter numbers and get print cost, '
-               'filament length, extruder E-steps, Klipper rotation distance, flow rate, max speed and selling price. Clean green-accented calculator pages with formulas, worked examples and FAQs.">')
+               'filament length, extruder E-steps, Klipper rotation distance, flow rate, max speed and selling price. Illustrated calculator pages with a theme of their own, formulas, worked examples and FAQs.">')
 
 
 def page(path, title, description, body, depth, extra_head="", relative=True):
@@ -55,16 +63,19 @@ def page(path, title, description, body, depth, extra_head="", relative=True):
 <meta property="og:description" content="{e(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{e(canonical)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="{A.FONTS[THEME]}">
 <link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/theme-{THEME}.css">
 {ads}
 {extra_head}
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="/">{e(SITE_NAME[:-4])}<span>{e(SITE_NAME[-4:])}</span></a>
+<a class="brand" href="/">{A.LOGO}{e(SITE_NAME[:-4])}<span>{e(SITE_NAME[-4:])}</span></a>
 <nav><a href="/calculators/">Calculators</a><a href="/materials/">Materials</a></nav>
 </div></header>
-<main class="wrap">
+<main>
 {body}
 </main>
 <footer class="site"><div class="wrap">
@@ -97,6 +108,16 @@ def write(path, doc):
 
 def depth_of(path):
     return path.count("/")
+
+
+def band(title, lead="", crumbs=None, icon_slug=None):
+    """Coloured page header with breadcrumbs, title, lead and an optional icon."""
+    crumbs = crumbs if crumbs is not None else [("Home", "/")]
+    trail = " › ".join(f'<a href="{u}">{e(t)}</a>' for t, u in crumbs)
+    lead_html = f'<p class="lead">{e(lead)}</p>' if lead else ""
+    art = A.icon(icon_slug, "icon") if icon_slug else ""
+    return (f'<section class="pagehead"><div class="wrap"><div><p class="crumbs">{trail}</p>'
+            f'<h1>{e(title)}</h1>{lead_html}</div>{art}</div></section>')
 
 
 # ---- Calculator pages ------------------------------------------------------
@@ -140,17 +161,18 @@ def calc_page(c):
     extra = c.get("extra", "").replace("{rows}", length_rows())
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in c["faq"])
     related = "".join(card(CALC_BY_SLUG[s]) for s in c["related"])
-    body = f"""<p class="crumbs"><a href="/">Home</a> › <a href="/calculators/">Calculators</a></p>
-<h1>{e(c['name'])}</h1>
-<p class="lead">{e(c['lead'])}</p>
-<section class="tool">
+    body = f"""{band(c['name'], c['lead'], [("Home", "/"), ("Calculators", "/calculators/")], c['slug'])}
+<div class="wrap narrow">
+<section class="tool"><div class="tool-grid">
 <form class="calc" data-calc="{e(c['calc'])}" autocomplete="off">
 {fields}
 </form>
+<div>
 <div id="result" aria-live="polite"></div>
 <div class="buttons"><button type="button" id="copy">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div>
 <p class="note">Your inputs are saved in this browser so they're here next time.</p>
-</section>
+</div>
+</div></section>
 <div class="ad-slot"></div>
 {steps}
 <h2>How it works</h2>
@@ -162,6 +184,7 @@ def calc_page(c):
 {faq}
 <h2>Related calculators</h2>
 <ul class="grid">{related}</ul>
+</div>
 <script src="/static/calc-core.js"></script>
 <script src="/static/app.js"></script>"""
     ld = [{
@@ -177,8 +200,12 @@ def calc_page(c):
 
 
 def card(c):
-    return (f'<li><a href="/calculators/{e(c["slug"])}/"><strong>{e(c["name"])}</strong>'
-            f'<span>{e(c["card"])}</span></a></li>')
+    return (f'<li><a href="/calculators/{e(c["slug"])}/">{A.icon(c["slug"])}<div><strong>{e(c["name"])}</strong>'
+            f'<span>{e(c["card"])}</span></div></a></li>')
+
+
+MATERIALS_CARD = ('<li><a href="/materials/">' + A.icon("materials") + '<div><strong>Filament Materials Chart</strong>'
+                  '<span>Temperatures, density and drying for 7 materials.</span></div></a></li>')
 
 
 # ---- Other pages -----------------------------------------------------------
@@ -186,42 +213,44 @@ def card(c):
 def home():
     popular = "".join(card(CALC_BY_SLUG[s]) for s in C.HOME_POPULAR)
     rest = "".join(card(c) for c in C.CALCULATORS if c["slug"] not in C.HOME_POPULAR)
-    body = f"""<h1>Free 3D printing calculators</h1>
-<p class="lead">Print cost, filament length, extruder calibration, Klipper settings and pricing. Accurate formulas, worked examples, no sign-up.</p>
+    body = f"""<section class="hero"><div class="wrap">
+<div><h1>Know what every print <em>really</em> costs</h1>
+<p>Free 3D printing calculators for cost, filament, calibration and pricing. Every tool shows its formula and a worked example. No sign-up.</p>
+<a class="cta" href="/calculators/3d-print-cost/">Open the cost calculator</a></div>
+<div class="art">{A.HERO[THEME]}</div>
+</div></section>
+<div class="wrap">
 <h2>Most used</h2>
 <ul class="grid">{popular}</ul>
 <h2>More calculators</h2>
-<ul class="grid">{rest}
-<li><a href="/materials/"><strong>Filament Materials Chart</strong><span>Temperatures, density and drying for 7 materials.</span></a></li></ul>
+<ul class="grid">{rest}{MATERIALS_CARD}</ul>
 <h2>Why these calculators</h2>
-<p>Each tool shows its formula and a worked example, so you can check the result yourself. Your inputs stay in your browser and are remembered for next time.</p>"""
+<p>Each tool shows its formula and a worked example, so you can check the result yourself. Your inputs stay in your browser and are remembered for next time.</p>
+</div>"""
     write("", page("", f"{SITE_NAME} – Free 3D Printing Calculators",
                    "Free 3D printing calculators: print cost, filament weight to length, E-steps, Klipper rotation distance, flow rate, max speed and selling price.",
                    body, 0))
 
 
 def calculators_index():
-    body = f"""<p class="crumbs"><a href="/">Home</a></p>
-<h1>All 3D printing calculators</h1>
-<p class="lead">Every tool on the site, grouped by what you're trying to do.</p>
-<h2>Cost and pricing</h2>
-<ul class="grid">{"".join(card(CALC_BY_SLUG[s]) for s in ["3d-print-cost", "resin-cost", "electricity-cost", "selling-price"])}</ul>
-<h2>Filament</h2>
-<ul class="grid">{"".join(card(CALC_BY_SLUG[s]) for s in ["filament-length", "spool-remaining"])}
-<li><a href="/materials/"><strong>Filament Materials Chart</strong><span>Temperatures, density and drying.</span></a></li></ul>
-<h2>Calibration and tuning</h2>
-<ul class="grid">{"".join(card(CALC_BY_SLUG[s]) for s in ["e-steps", "rotation-distance", "flow-rate", "volumetric-flow", "layer-height", "shrinkage"])}</ul>"""
+    groups = [("Cost and pricing", ["3d-print-cost", "resin-cost", "electricity-cost", "selling-price"], ""),
+              ("Filament", ["filament-length", "spool-remaining"], MATERIALS_CARD),
+              ("Calibration and tuning", ["e-steps", "rotation-distance", "flow-rate", "volumetric-flow", "layer-height", "shrinkage"], "")]
+    sections = "".join(f'<h2>{e(t)}</h2><ul class="grid">{"".join(card(CALC_BY_SLUG[s]) for s in slugs)}{more}</ul>'
+                       for t, slugs, more in groups)
+    body = f"""{band("All 3D printing calculators", "Every tool on the site, grouped by what you're trying to do.")}
+<div class="wrap">{sections}</div>"""
     write("calculators/", page("calculators/", f"All 3D Printing Calculators – {SITE_NAME}",
                                "The full list of free 3D printing calculators for cost, filament and printer calibration.", body, 1))
 
 
 def materials():
     rows = "".join(
-        f"<tr><td><strong>{e(n)}</strong></td><td>{d}</td><td>{noz}</td><td>{bed}</td><td>{enc}</td><td>{dry}</td><td>{e(use)}</td></tr>"
-        for n, d, noz, bed, enc, dry, use in C.MATERIAL_TABLE)
-    body = f"""<p class="crumbs"><a href="/">Home</a></p>
-<h1>Filament Materials Chart</h1>
-<p class="lead">Typical printing temperatures, density, enclosure needs and drying settings for the seven most common FDM materials.</p>
+        f'<tr><td><strong><span class="dot" style="background:{A.SWATCH[THEME][i % 7]}"></span>{e(n)}</strong></td>'
+        f"<td>{d}</td><td>{noz}</td><td>{bed}</td><td>{enc}</td><td>{dry}</td><td>{e(use)}</td></tr>"
+        for i, (n, d, noz, bed, enc, dry, use) in enumerate(C.MATERIAL_TABLE))
+    body = f"""{band("Filament Materials Chart", "Typical printing temperatures, density, enclosure needs and drying settings for the seven most common FDM materials.", None, "materials")}
+<div class="wrap">
 <div class="table-scroll"><table class="data">
 <tr><th>Material</th><th>Density (g/cm³)</th><th>Nozzle (°C)</th><th>Bed (°C)</th><th>Enclosure</th><th>Drying</th><th>Typical use</th></tr>
 {rows}
@@ -237,14 +266,15 @@ def materials():
 <li><strong>Drying</strong>: nylon, TPU and PC absorb moisture quickly. Wet filament pops, strings and prints weak parts.</li>
 </ul>
 <h2>Shrinkage and strength</h2>
-<p>Materials that need high bed temperatures tend to shrink more as they cool. If parts must fit precisely, use the <a href="/calculators/shrinkage/">shrinkage calculator</a> for each material.</p>"""
+<p>Materials that need high bed temperatures tend to shrink more as they cool. If parts must fit precisely, use the <a href="/calculators/shrinkage/">shrinkage calculator</a> for each material.</p>
+</div>"""
     write("materials/", page("materials/", "Filament Materials Chart – Temperatures, Density and Drying",
                              "PLA, PETG, ABS, ASA, TPU, nylon and PC compared: nozzle and bed temperatures, density, enclosure and drying.", body, 1))
 
 
 def simple(path, title, description, body):
     write(path, page(path, f"{title} – {SITE_NAME}", description,
-                     f'<p class="crumbs"><a href="/">Home</a></p>\n<h1>{e(title)}</h1>\n{body}', depth_of(path)))
+                     f'{band(title)}\n<div class="wrap narrow">{body}</div>', depth_of(path)))
 
 
 def legal():
@@ -282,8 +312,8 @@ def legal():
 
 
 def not_found():
-    body = """<h1>Page not found</h1>
-<p class="lead">That page doesn't exist. Try the <a href="/calculators/">list of calculators</a>.</p>"""
+    body = band("Page not found", "That page doesn't exist.") + \
+        '<div class="wrap narrow"><p>Try the <a href="/calculators/">list of calculators</a>.</p></div>'
     # GitHub Pages serves 404.html at any path, so it keeps root links.
     doc = page("404.html", f"Page not found – {SITE_NAME}", "Page not found.", body, 0, relative=PREVIEW)
     (OUT / "404.html").write_text(doc, encoding="utf-8")
@@ -301,7 +331,8 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    shutil.copytree(ROOT / "static", OUT / "static")
+    shutil.copytree(ROOT / "static", OUT / "static",
+                    ignore=lambda d, names: [n for n in names if n.startswith("theme-") and n != f"theme-{THEME}.css"])
     paths = [""]
     home()
     calculators_index()

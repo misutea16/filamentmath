@@ -1,0 +1,20 @@
+/* Theme 2: Renkli makaralar (colourful spools) — bright yellow, pink, teal and violet. */
+:root {
+  --font-head: Outfit, system-ui, sans-serif; --font-body: Outfit, system-ui, sans-serif; --h1-weight: 800;
+  --bg: #fffdf6; --ink: #1c1b29; --mut: #5b5a70; --line: #e6e2d6; --link: #c52c72;
+  --surface2: #fff6c7; --acc: #e23d8a; --acc-ink: #fff;
+  --head-bg: #ffffff; --head-line: 2px solid #1c1b29; --head-ink: #1c1b29; --head-mut: #4a4960;
+  --foot-bg: #1c1b29; --foot-ink: #d9d7ea;
+  --hero-bg: #ffe45c; --hero-ink: #1c1b29; --hero-mut: #3b3a4d; --hero-acc: #e23d8a;
+  --cta-bg: #1c1b29; --cta-ink: #fff; --btn-radius: 999px;
+  --card-bg: #ffffff; --card-border: 2px solid #1c1b29; --card-shadow: 6px 6px 0 #1c1b29; --tile-shadow: 4px 4px 0 #1c1b29; --radius: 16px;
+  --input-bg: #f5f3ff; --input-border: 2px solid #d9d5f5; --input-radius: 10px;
+  --res-bg: #18b5a5; --res-ink: #ffffff; --res-mut: #e3fbf8; --res-radius: 14px; --res-track: rgba(255,255,255,.25);
+  --c1: #e23d8a; --c2: #5b4bdb; --c3: #1c1b29; --c4: #ffe45c;
+  --btn-bg: #1c1b29; --btn-ink: #fff; --btn-border: 2px solid #1c1b29;
+  --formula-bg: #fff6c7;
+  --i1: #e23d8a; --i2: #18b5a5; --i3: #5b4bdb; --ibg: #ffe45c;
+}
+body { font-size: 18px; }
+.grid a:hover { box-shadow: 6px 6px 0 #1c1b29; }
+#result .err { color: #fff; }
